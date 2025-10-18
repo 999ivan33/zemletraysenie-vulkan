@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Землетрясения и вулканы: как выжить при стихийных бедствиях | СКОШИ №30</title>
+    <style>
+        :root {
+            --primary: #005bbb;
+            --accent: #ffb703;
+            --success: #06d6a0;
+            --danger: #e63946;
+            --background: #f8f9fa;
+            --text: #333333;
+            --secondary: #6c757d;
+            --radius: 12px;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 16px;
+        }
+
+        /* Шапка урока */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #004499);
+            color: white;
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .logo-img {
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1.3;
+            border: 2px solid white;
+            padding: 10px;
+            border-radius: var(--radius);
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .school-info {
+            text-align: center;
+        }
+
+        .school-info h1 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .school-info p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Прогресс-бар */
+        .progress-bar {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .progress-bar::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background-color: #e0e0e0;
+            z-index: 1;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            height: 4px;
+            background-color: var(--primary);
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .progress-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .step-circle {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: white;
+            border: 3px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-bottom: 8px;
+            transition: var(--transition);
+        }
+
+        .step-label {
+            font-size: 12px;
+            text-align: center;
+            max-width: 80px;
+        }
+
+        .step-active .step-circle {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .step-completed .step-circle {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: white;
+        }
+
+        /* Карточки контента */
+        .card {
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+
+        .section-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+            font-size: 24px;
+        }
+
+        .fact-card {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            padding: 15px;
+            background-color: rgba(0, 91, 187, 0.05);
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .fact-icon {
+            font-size: 24px;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+
+        .concept-card {
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: var(--radius);
+            background-color: white;
+            border: 1px solid #e0e0e0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+        }
+
+        .concept-title i {
+            margin-right: 8px;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            font-size: 16px;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            background-color: #004499;
+            transform: translateY(-2px);
+        }
+
+        .btn-accent {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover {
+            background-color: #e6a500;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+        }
+
+        .btn-success:hover {
+            background-color: #05b98a;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+        }
+
+        .btn-danger:hover {
+            background-color: #c1121f;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        /* Задания */
+        .task {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .task-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .task-title {
+            font-size: 18px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .question {
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .option:hover {
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .option.selected {
+            border-color: var(--primary);
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        .option.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .option.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .matching-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .matching-pair {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+        }
+
+        .matching-term {
+            font-weight: bold;
+            flex: 1;
+        }
+
+        .matching-select {
+            flex: 1;
+            padding: 8px;
+            border-radius: var(--radius);
+            border: 1px solid #e0e0e0;
+        }
+
+        .sortable-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .sortable-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            cursor: move;
+        }
+
+        .sortable-item:hover {
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .sortable-handle {
+            margin-right: 10px;
+            cursor: grab;
+            font-size: 18px;
+        }
+
+        .sortable-buttons {
+            display: flex;
+            gap: 5px;
+            margin-left: auto;
+        }
+
+        .sort-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: var(--secondary);
+        }
+
+        .sort-btn:hover {
+            color: var(--primary);
+        }
+
+        .fill-blanks {
+            line-height: 2;
+        }
+
+        .blank-input {
+            padding: 5px 10px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            width: 120px;
+            display: inline-block;
+            margin: 0 5px;
+        }
+
+        .blank-input.correct {
+            border-color: var(--success);
+            background-color: rgba(6, 214, 160, 0.1);
+        }
+
+        .blank-input.incorrect {
+            border-color: var(--danger);
+            background-color: rgba(230, 57, 70, 0.1);
+        }
+
+        .true-false-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .true-false-statement {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+        }
+
+        .true-false-text {
+            flex: 1;
+        }
+
+        .true-false-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .tf-btn {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            background-color: white;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tf-btn.selected.true {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .tf-btn.selected.false {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        /* Таймер */
+        .timer-container {
+            position: sticky;
+            top: 0;
+            background-color: white;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            margin-bottom: 20px;
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+
+        .timer {
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .timer-normal {
+            background-color: rgba(0, 91, 187, 0.1);
+            color: var(--primary);
+        }
+
+        .timer-warning {
+            background-color: rgba(255, 183, 3, 0.1);
+            color: #b88600;
+        }
+
+        .timer-danger {
+            background-color: rgba(230, 57, 70, 0.1);
+            color: var(--danger);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* Результаты */
+        .results-container {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-weight: bold;
+            box-shadow: var(--shadow);
+        }
+
+        .score-excellent {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .score-good {
+            background-color: var(--accent);
+            color: var(--text);
+        }
+
+        .score-average {
+            background-color: #ff9e00;
+            color: white;
+        }
+
+        .score-poor {
+            background-color: var(--danger);
+            color: white;
+        }
+
+        .score-value {
+            font-size: 36px;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 18px;
+        }
+
+        .rating-form {
+            max-width: 400px;
+            margin: 30px auto;
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: var(--radius);
+            font-size: 16px;
+        }
+
+        .rating-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .rating-table th {
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .rating-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .rating-table tr:nth-child(even) {
+            background-color: rgba(0, 91, 187, 0.05);
+        }
+
+        .rating-table tr:hover {
+            background-color: rgba(0, 91, 187, 0.1);
+        }
+
+        /* Адаптивность */
+        @media (min-width: 768px) {
+            .container {
+                max-width: 700px;
+                margin: 0 auto;
+            }
+            
+            .header {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 20px 30px;
+            }
+            
+            .logo {
+                margin-bottom: 0;
+            }
+            
+            .school-info {
+                text-align: right;
+            }
+            
+            .options {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .option {
+                flex: 1 1 calc(50% - 10px);
+                min-width: 200px;
+            }
+            
+            .matching-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .matching-pair {
+                flex: 1 1 calc(50% - 10px);
+                min-width: 250px;
+            }
+            
+            .true-false-container {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .true-false-statement {
+                flex: 1 1 calc(50% - 10px);
+                min-width: 300px;
+            }
+        }
+
+        /* Скрытие этапов */
+        .step {
+            display: none;
+        }
+
+        .step-active {
+            display: block;
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--success);
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification.error {
+            border-left-color: var(--danger);
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка урока -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-img">
+                ГКОУ СКОШИ №30<br>
+                ИМЕНИ<br>
+                К.А.МИКАЭЛЬЯНА
+            </div>
+        </div>
+        <div class="school-info">
+            <h1>Государственное казённое общеобразовательное учреждение города Москвы</h1>
+            <p>"Специальная (коррекционная) общеобразовательная школа-интернат №30 имени К.А. Микаэльяна"</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Прогресс-бар -->
+        <div class="progress-bar">
+            <div class="progress-step step-active" id="step1-indicator">
+                <div class="step-circle">1</div>
+                <div class="step-label">Введение</div>
+            </div>
+            <div class="progress-step" id="step2-indicator">
+                <div class="step-circle">2</div>
+                <div class="step-label">Теория</div>
+            </div>
+            <div class="progress-step" id="step3-indicator">
+                <div class="step-circle">3</div>
+                <div class="step-label">Задания</div>
+            </div>
+            <div class="progress-step" id="step4-indicator">
+                <div class="step-circle">4</div>
+                <div class="step-label">Результаты</div>
+            </div>
+            <div class="progress-step" id="step5-indicator">
+                <div class="step-circle">5</div>
+                <div class="step-label">Рейтинг</div>
+            </div>
+        </div>
+
+        <!-- Таймер (только для этапа заданий) -->
+        <div class="timer-container" id="timer-container" style="display: none;">
+            <div class="timer timer-normal" id="timer">08:00</div>
+        </div>
+
+        <!-- Этап 1: Введение -->
+        <div class="step step-active" id="step1">
+            <div class="card">
+                <h2 class="section-title">🌋 Землетрясения и вулканы: как выжить при стихийных бедствиях</h2>
+                <p>Стихийные бедствия могут произойти в любой момент, и знание правил поведения в таких ситуациях может спасти жизнь. Этот урок поможет вам понять природу землетрясений и извержений вулканов, а также научиться правильным действиям в случае чрезвычайной ситуации.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">🎯 Цель урока</h3>
+                <p>После прохождения этого урока вы:</p>
+                <ul style="padding-left: 20px; margin-top: 10px;">
+                    <li>Узнаете о причинах и последствиях землетрясений и извержений вулканов</li>
+                    <li>Поймете шкалы измерения силы землетрясений</li>
+                    <li>Запомните правила поведения при стихийных бедствиях</li>
+                    <li>Научитесь оценивать риски и действовать правильно в опасных ситуациях</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">💡 Почему это важно?</h3>
+                <p>Землетрясения и извержения вулканов — это реальные угрозы, с которыми может столкнуться каждый. Знания, полученные на этом уроке, помогут вам не только сохранить собственную жизнь, но и помочь другим в критической ситуации.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">📊 Ключевые факты</h3>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🌍</div>
+                    <div>
+                        <h4>Землетрясения</h4>
+                        <p>Ежегодно происходит более <strong>500,000 землетрясений</strong>, из которых около 100,000 можно ощутить, а 100 вызывают значительные разрушения.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">🔥</div>
+                    <div>
+                        <h4>Огненное кольцо</h4>
+                        <p><strong>90% всех землетрясений</strong> и <strong>75% действующих вулканов</strong> расположены в зоне Тихоокеанского огненного кольца.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">⏰</div>
+                    <div>
+                        <h4>Накопление энергии</h4>
+                        <p>Тектонические плиты могут накапливать энергию для мощного землетрясения до <strong>500 лет</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="fact-card">
+                    <div class="fact-icon">💥</div>
+                    <div>
+                        <h4>Супервулканы</h4>
+                        <p>Извержение супервулкана <strong>Тоба</strong> 74,000 лет назад стало крупнейшим за 28 миллионов лет и вызвало вулканическую зиму, длившуюся 6-10 лет.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" disabled>Назад</button>
+                <button class="btn btn-primary" onclick="navigationManager.nextStep()">Далее</button>
+            </div>
+        </div>
+
+        <!-- Этап 2: Теоретическая часть -->
+        <div class="step" id="step2">
+            <div class="card">
+                <h2 class="section-title">📚 Теоретическая часть</h2>
+                <p>В этом разделе вы узнаете ключевые понятия и правила поведения при землетрясениях и извержениях вулканов.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">🔑 Ключевые понятия</h3>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>🌋</i> Магнитуда землетрясения</div>
+                    <p>Мера энергии, выделяемой при землетрясении. Измеряется по шкале Рихтера. Землетрясение магнитудой 15 может полностью разрушить планету.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>📍</i> Эпицентр</div>
+                    <p>Точка на поверхности Земли непосредственно над очагом землетрясения, где толчки ощущаются сильнее всего.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>🌍</i> Тектонические плиты</div>
+                    <p>Крупные блоки земной коры, которые постоянно движутся. Их столкновение и трение вызывают землетрясения.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>🔥</i> Супервулкан</div>
+                    <p>Вулкан, способный производить извержения исключительной мощности с выбросом более 1000 км³ материала. Йеллоустоун — пример супервулкана.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>🌀</i> Огненное кольцо</div>
+                    <p>Область вокруг Тихого океана, где происходит 90% всех землетрясений и расположено 75% действующих вулканов.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="section-title">📋 Правила поведения при землетрясении</h3>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>1️⃣</i> Избегайте падающих предметов</div>
+                    <p>Немедленно найдите укрытие от падающих обломков, светильников, мебели.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>2️⃣</i> Пригнитесь к земле</div>
+                    <p>Опуститесь на пол, чтобы уменьшить риск падения и травм.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>3️⃣</i> Спрячьтесь под устойчивым предметом</div>
+                    <p>Используйте прочную мебель (стол, кровать) для защиты от падающих объектов.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>4️⃣</i> Оставайтесь в убежище</div>
+                    <p>После прекращения тряски оставайтесь в укрытии еще 1-2 минуты — возможны повторные толчки.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>5️⃣</i> Проверьте наличие газа</div>
+                    <p>После землетрясения проверьте, нет ли утечки газа. Не включайте свет, если чувствуете запах газа.</p>
+                </div>
+                
+                <div class="concept-card">
+                    <div class="concept-title"><i>6️⃣</i> Следуйте инструкциям властей</div>
+                    <p>Внимательно слушайте официальные инструкции по радио или от служб спасения.</p>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigationManager.previousStep()">Назад</button>
+                <button class="btn btn-primary" onclick="navigationManager.nextStep()">Далее</button>
+            </div>
+        </div>
+
+        <!-- Этап 3: Интерактивные задания -->
+        <div class="step" id="step3">
+            <div class="card">
+                <h2 class="section-title">🧩 Интерактивные задания</h2>
+                <p>Проверьте свои знания с помощью интерактивных заданий. У вас есть 8 минут на выполнение всех заданий. За скорость начисляются бонусные баллы!</p>
+            </div>
+
+            <!-- Задание 1: Одиночный выбор -->
+            <div class="task" id="task1">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 1: Одиночный выбор</div>
+                </div>
+                <div class="question">Какое землетрясение считается самым мощным в современной истории?</div>
+                <div class="options">
+                    <div class="option" onclick="taskManager.selectOption(this, 'task1', 'B')">
+                        <input type="radio" name="task1" id="task1A">
+                        <label for="task1A">Землетрясение в Японии 2011 года</label>
+                    </div>
+                    <div class="option" onclick="taskManager.selectOption(this, 'task1', 'B')">
+                        <input type="radio" name="task1" id="task1B">
+                        <label for="task1B">Землетрясение в Чили 1960 года</label>
+                    </div>
+                    <div class="option" onclick="taskManager.selectOption(this, 'task1', 'C')">
+                        <input type="radio" name="task1" id="task1C">
+                        <label for="task1C">Землетрясение в Индонезии 2004 года</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Задание 2: Множественный выбор -->
+            <div class="task" id="task2">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 2: Множественный выбор</div>
+                </div>
+                <div class="question">Какие из следующих утверждений о землетрясениях верны? (Выберите два варианта)</div>
+                <div class="options">
+                    <div class="option" onclick="taskManager.toggleOption(this, 'task2', 'A')">
+                        <input type="checkbox" name="task2" id="task2A">
+                        <label for="task2A">90% землетрясений происходит в зоне огненного кольца</label>
+                    </div>
+                    <div class="option" onclick="taskManager.toggleOption(this, 'task2', 'B')">
+                        <input type="checkbox" name="task2" id="task2B">
+                        <label for="task2B">Землетрясение магнитудой 15 происходит ежегодно</label>
+                    </div>
+                    <div class="option" onclick="taskManager.toggleOption(this, 'task2', 'C')">
+                        <input type="checkbox" name="task2" id="task2C">
+                        <label for="task2C">Тектонические плиты могут накапливать энергию до 500 лет</label>
+                    </div>
+                    <div class="option" onclick="taskManager.toggleOption(this, 'task2', 'D')">
+                        <input type="checkbox" name="task2" id="task2D">
+                        <label for="task2D">Самое мощное землетрясение имело магнитуду 9,5</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Задание 3: Сопоставление -->
+            <div class="task" id="task3">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 3: Сопоставление</div>
+                </div>
+                <div class="question">Сопоставьте термины с их определениями:</div>
+                <div class="matching-container">
+                    <div class="matching-pair">
+                        <div class="matching-term">Магнитуда</div>
+                        <select class="matching-select" onchange="taskManager.updateMatching('task3', 'A', this.value)">
+                            <option value="">Выберите определение</option>
+                            <option value="1">Мера энергии землетрясения</option>
+                            <option value="2">Точка над очагом землетрясения</option>
+                            <option value="3">Крупные блоки земной коры</option>
+                        </select>
+                    </div>
+                    <div class="matching-pair">
+                        <div class="matching-term">Эпицентр</div>
+                        <select class="matching-select" onchange="taskManager.updateMatching('task3', 'B', this.value)">
+                            <option value="">Выберите определение</option>
+                            <option value="1">Мера энергии землетрясения</option>
+                            <option value="2">Точка над очагом землетрясения</option>
+                            <option value="3">Крупные блоки земной коры</option>
+                        </select>
+                    </div>
+                    <div class="matching-pair">
+                        <div class="matching-term">Тектонические плиты</div>
+                        <select class="matching-select" onchange="taskManager.updateMatching('task3', 'C', this.value)">
+                            <option value="">Выберите определение</option>
+                            <option value="1">Мера энергии землетрясения</option>
+                            <option value="2">Точка над очагом землетрясения</option>
+                            <option value="3">Крупные блоки земной коры</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Задание 4: Упорядочивание -->
+            <div class="task" id="task4">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 4: Упорядочивание</div>
+                </div>
+                <div class="question">Расставьте действия при землетрясении в правильном порядке:</div>
+                <div class="sortable-list" id="sortable-list">
+                    <div class="sortable-item" data-value="3">
+                        <span class="sortable-handle">☰</span>
+                        Спрячьтесь под устойчивым предметом
+                        <div class="sortable-buttons">
+                            <button class="sort-btn" onclick="taskManager.moveUp(this)">▲</button>
+                            <button class="sort-btn" onclick="taskManager.moveDown(this)">▼</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="1">
+                        <span class="sortable-handle">☰</span>
+                        Избегайте падающих предметов
+                        <div class="sortable-buttons">
+                            <button class="sort-btn" onclick="taskManager.moveUp(this)">▲</button>
+                            <button class="sort-btn" onclick="taskManager.moveDown(this)">▼</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="2">
+                        <span class="sortable-handle">☰</span>
+                        Пригнитесь к земле
+                        <div class="sortable-buttons">
+                            <button class="sort-btn" onclick="taskManager.moveUp(this)">▲</button>
+                            <button class="sort-btn" onclick="taskManager.moveDown(this)">▼</button>
+                        </div>
+                    </div>
+                    <div class="sortable-item" data-value="4">
+                        <span class="sortable-handle">☰</span>
+                        Оставайтесь в убежище после толчков
+                        <div class="sortable-buttons">
+                            <button class="sort-btn" onclick="taskManager.moveUp(this)">▲</button>
+                            <button class="sort-btn" onclick="taskManager.moveDown(this)">▼</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Задание 5: Заполнение пропусков -->
+            <div class="task" id="task5">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 5: Заполнение пропусков</div>
+                </div>
+                <div class="question">Заполните пропуски в тексте:</div>
+                <div class="fill-blanks">
+                    <p>Огненное кольцо — это область вокруг 
+                    <input type="text" class="blank-input" id="blank1" onchange="taskManager.checkBlank('task5', 'blank1', this.value, 'Тихого океана')">
+                    , где происходит 
+                    <input type="text" class="blank-input" id="blank2" onchange="taskManager.checkBlank('task5', 'blank2', this.value, '90%')">
+                    всех землетрясений и расположено 
+                    <input type="text" class="blank-input" id="blank3" onchange="taskManager.checkBlank('task5', 'blank3', this.value, '75%')">
+                    действующих вулканов.</p>
+                </div>
+            </div>
+
+            <!-- Задание 6: Верно/Неверно -->
+            <div class="task" id="task6">
+                <div class="task-header">
+                    <div class="task-icon">🔹</div>
+                    <div class="task-title">Задание 6: Верно/Неверно</div>
+                </div>
+                <div class="question">Оцените следующие утверждения:</div>
+                <div class="true-false-container">
+                    <div class="true-false-statement">
+                        <div class="true-false-text">Землетрясение магнитудой 15 может полностью разрушить планету.</div>
+                        <div class="true-false-buttons">
+                            <button class="tf-btn true" onclick="taskManager.selectTrueFalse(this, 'task6', 'A', true)">✅ Верно</button>
+                            <button class="tf-btn false" onclick="taskManager.selectTrueFalse(this, 'task6', 'A', false)">❌ Неверно</button>
+                        </div>
+                    </div>
+                    <div class="true-false-statement">
+                        <div class="true-false-text">После землетрясения нужно сразу же включать свет, чтобы оценить повреждения.</div>
+                        <div class="true-false-buttons">
+                            <button class="tf-btn true" onclick="taskManager.selectTrueFalse(this, 'task6', 'B', true)">✅ Верно</button>
+                            <button class="tf-btn false" onclick="taskManager.selectTrueFalse(this, 'task6', 'B', false)">❌ Неверно</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigationManager.previousStep()">Назад</button>
+                <button class="btn btn-success" onclick="scoringManager.calculateResults()">Завершить и проверить</button>
+            </div>
+        </div>
+
+        <!-- Этап 4: Результаты -->
+        <div class="step" id="step4">
+            <div class="results-container">
+                <div class="card">
+                    <h2 class="section-title">📊 Результаты выполнения заданий</h2>
+                    
+                    <div id="score-display">
+                        <!-- Сюда будет вставлен результат -->
+                    </div>
+                    
+                    <div id="results-details" style="margin-top: 30px; text-align: left;">
+                        <!-- Детали результатов -->
+                    </div>
+                    
+                    <div class="rating-form" id="rating-form" style="display: none;">
+                        <h3 style="margin-bottom: 20px;">🏆 Введите ваше имя для рейтинга</h3>
+                        <div class="form-group">
+                            <label class="form-label" for="student-name">Имя и фамилия:</label>
+                            <input type="text" class="form-input" id="student-name" placeholder="Введите ваше имя">
+                        </div>
+                        <button class="btn btn-success" onclick="ratingManager.saveResult()">Сохранить результат</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigationManager.previousStep()">Назад</button>
+                <button class="btn btn-primary" onclick="navigationManager.nextStep()">Рейтинг</button>
+            </div>
+        </div>
+
+        <!-- Этап 5: Рейтинг -->
+        <div class="step" id="step5">
+            <div class="card">
+                <h2 class="section-title">🏆 Рейтинг TOP-5</h2>
+                <p>Лучшие результаты учащихся:</p>
+                
+                <table class="rating-table" id="rating-table">
+                    <thead>
+                        <tr>
+                            <th>Место</th>
+                            <th>Имя</th>
+                            <th>Баллы</th>
+                            <th>Дата</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rating-body">
+                        <!-- Рейтинг будет загружен здесь -->
+                    </tbody>
+                </table>
+                
+                <div style="margin-top: 30px; text-align: center;">
+                    <button class="btn btn-accent" onclick="location.reload()">🔁 Пройти снова</button>
+                </div>
+            </div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-outline" onclick="navigationManager.previousStep()">Назад</button>
+                <button class="btn btn-outline" disabled>Далее</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Уведомление -->
+    <div class="notification" id="notification">
+        <div id="notification-text">Сообщение</div>
+    </div>
+
+    <script>
+        // ========== StateManager - управление состоянием ==========
+        const stateManager = {
+            currentStep: 1,
+            tasksTimeLeft: 480, // 8 минут в секундах
+            taskAnswers: {},
+            scores: {
+                attempts: 0,
+                bestScore: 0
+            },
+            rating: [],
+            
+            init() {
+                this.loadState();
+                this.updateProgressBar();
+            },
+            
+            saveState() {
+                const state = {
+                    currentStep: this.currentStep,
+                    tasksTimeLeft: this.tasksTimeLeft,
+                    taskAnswers: this.taskAnswers,
+                    scores: this.scores,
+                    rating: this.rating
+                };
+                localStorage.setItem('earthquakeLessonState', JSON.stringify(state));
+            },
+            
+            loadState() {
+                const savedState = localStorage.getItem('earthquakeLessonState');
+                if (savedState) {
+                    const state = JSON.parse(savedState);
+                    this.currentStep = state.currentStep || 1;
+                    this.tasksTimeLeft = state.tasksTimeLeft || 480;
+                    this.taskAnswers = state.taskAnswers || {};
+                    this.scores = state.scores || { attempts: 0, bestScore: 0 };
+                    this.rating = state.rating || [];
+                }
+            },
+            
+            resetState() {
+                this.currentStep = 1;
+                this.tasksTimeLeft = 480;
+                this.taskAnswers = {};
+                this.saveState();
+                location.reload();
+            },
+            
+            updateProgressBar() {
+                // Обновляем индикаторы прогресса
+                for (let i = 1; i <= 5; i++) {
+                    const indicator = document.getElementById(`step${i}-indicator`);
+                    if (i < this.currentStep) {
+                        indicator.classList.add('step-completed');
+                        indicator.classList.remove('step-active');
+                    } else if (i === this.currentStep) {
+                        indicator.classList.add('step-active');
+                        indicator.classList.remove('step-completed');
+                    } else {
+                        indicator.classList.remove('step-active', 'step-completed');
+                    }
+                }
+                
+                // Обновляем прогресс-линию
+                const progressLine = document.querySelector('.progress-bar::after');
+                if (progressLine) {
+                    const progress = ((this.currentStep - 1) / 4) * 100;
+                    document.querySelector('.progress-bar').style.setProperty('--progress', `${progress}%`);
+                }
+            }
+        };
+
+        // ========== NavigationManager - навигация между этапами ==========
+        const navigationManager = {
+            nextStep() {
+                if (stateManager.currentStep < 5) {
+                    stateManager.currentStep++;
+                    this.showCurrentStep();
+                    stateManager.saveState();
+                    
+                    // Запускаем таймер при переходе к заданиям
+                    if (stateManager.currentStep === 3) {
+                        timerManager.startTimer();
+                    }
+                }
+            },
+            
+            previousStep() {
+                if (stateManager.currentStep > 1) {
+                    stateManager.currentStep--;
+                    this.showCurrentStep();
+                    stateManager.saveState();
+                    
+                    // Скрываем таймер при уходе с этапа заданий
+                    if (stateManager.currentStep !== 3) {
+                        timerManager.stopTimer();
+                    }
+                }
+            },
+            
+            showCurrentStep() {
+                // Скрываем все этапы
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('step-active');
+                });
+                
+                // Показываем текущий этап
+                document.getElementById(`step${stateManager.currentStep}`).classList.add('step-active');
+                
+                // Обновляем прогресс-бар
+                stateManager.updateProgressBar();
+                
+                // Показываем/скрываем таймер
+                const timerContainer = document.getElementById('timer-container');
+                if (stateManager.currentStep === 3) {
+                    timerContainer.style.display = 'block';
+                } else {
+                    timerContainer.style.display = 'none';
+                }
+            },
+            
+            goToStep(stepNumber) {
+                stateManager.currentStep = stepNumber;
+                this.showCurrentStep();
+                stateManager.saveState();
+            }
+        };
+
+        // ========== TimerManager - управление таймером заданий ==========
+        const timerManager = {
+            timerInterval: null,
+            
+            startTimer() {
+                // Если таймер уже запущен, не запускаем повторно
+                if (this.timerInterval) return;
+                
+                this.timerInterval = setInterval(() => {
+                    stateManager.tasksTimeLeft--;
+                    
+                    if (stateManager.tasksTimeLeft <= 0) {
+                        this.stopTimer();
+                        scoringManager.calculateResults();
+                        return;
+                    }
+                    
+                    this.updateTimerDisplay();
+                    stateManager.saveState();
+                }, 1000);
+                
+                this.updateTimerDisplay();
+            },
+            
+            stopTimer() {
+                if (this.timerInterval) {
+                    clearInterval(this.timerInterval);
+                    this.timerInterval = null;
+                }
+            },
+            
+            updateTimerDisplay() {
+                const timerElement = document.getElementById('timer');
+                const minutes = Math.floor(stateManager.tasksTimeLeft / 60);
+                const seconds = stateManager.tasksTimeLeft % 60;
+                
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                // Обновляем цвет таймера в зависимости от оставшегося времени
+                timerElement.classList.remove('timer-normal', 'timer-warning', 'timer-danger');
+                
+                if (stateManager.tasksTimeLeft > 240) {
+                    timerElement.classList.add('timer-normal');
+                } else if (stateManager.tasksTimeLeft > 120) {
+                    timerElement.classList.add('timer-warning');
+                } else {
+                    timerElement.classList.add('timer-danger');
+                }
+            },
+            
+            getTimeBonus() {
+                // Бонус: +1 балл за каждые 30 секунд оставшегося времени
+                return Math.floor(stateManager.tasksTimeLeft / 30);
+            }
+        };
+
+        // ========== TaskManager - обработка интерактивных заданий ==========
+        const taskManager = {
+            // Задание 1: Одиночный выбор
+            selectOption(element, taskId, optionValue) {
+                // Снимаем выделение со всех вариантов
+                const options = element.parentElement.querySelectorAll('.option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Выделяем выбранный вариант
+                element.classList.add('selected');
+                
+                // Сохраняем ответ
+                stateManager.taskAnswers[taskId] = optionValue;
+                stateManager.saveState();
+            },
+            
+            // Задание 2: Множественный выбор
+            toggleOption(element, taskId, optionValue) {
+                element.classList.toggle('selected');
+                
+                // Инициализируем массив ответов, если его нет
+                if (!stateManager.taskAnswers[taskId]) {
+                    stateManager.taskAnswers[taskId] = [];
+                }
+                
+                // Добавляем или удаляем вариант из ответов
+                const index = stateManager.taskAnswers[taskId].indexOf(optionValue);
+                if (index === -1) {
+                    stateManager.taskAnswers[taskId].push(optionValue);
+                } else {
+                    stateManager.taskAnswers[taskId].splice(index, 1);
+                }
+                
+                stateManager.saveState();
+            },
+            
+            // Задание 3: Сопоставление
+            updateMatching(taskId, termId, value) {
+                if (!stateManager.taskAnswers[taskId]) {
+                    stateManager.taskAnswers[taskId] = {};
+                }
+                
+                stateManager.taskAnswers[taskId][termId] = value;
+                stateManager.saveState();
+            },
+            
+            // Задание 4: Упорядочивание
+            moveUp(button) {
+                const item = button.closest('.sortable-item');
+                const prevItem = item.previousElementSibling;
+                
+                if (prevItem) {
+                    item.parentNode.insertBefore(item, prevItem);
+                    this.saveOrder('task4');
+                }
+            },
+            
+            moveDown(button) {
+                const item = button.closest('.sortable-item');
+                const nextItem = item.nextElementSibling;
+                
+                if (nextItem) {
+                    item.parentNode.insertBefore(nextItem, item);
+                    this.saveOrder('task4');
+                }
+            },
+            
+            saveOrder(taskId) {
+                const items = document.querySelectorAll('.sortable-item');
+                const order = Array.from(items).map(item => item.getAttribute('data-value'));
+                stateManager.taskAnswers[taskId] = order;
+                stateManager.saveState();
+            },
+            
+            // Задание 5: Заполнение пропусков
+            checkBlank(taskId, blankId, value, correctValue) {
+                const input = document.getElementById(blankId);
+                
+                if (!stateManager.taskAnswers[taskId]) {
+                    stateManager.taskAnswers[taskId] = {};
+                }
+                
+                stateManager.taskAnswers[taskId][blankId] = value;
+                stateManager.saveState();
+                
+                // Проверяем правильность (без учета регистра)
+                if (value.toLowerCase() === correctValue.toLowerCase()) {
+                    input.classList.add('correct');
+                    input.classList.remove('incorrect');
+                } else {
+                    input.classList.add('incorrect');
+                    input.classList.remove('correct');
+                }
+            },
+            
+            // Задание 6: Верно/Неверно
+            selectTrueFalse(button, taskId, statementId, value) {
+                const buttons = button.parentElement.querySelectorAll('.tf-btn');
+                buttons.forEach(btn => btn.classList.remove('selected'));
+                button.classList.add('selected');
+                
+                if (!stateManager.taskAnswers[taskId]) {
+                    stateManager.taskAnswers[taskId] = {};
+                }
+                
+                stateManager.taskAnswers[taskId][statementId] = value;
+                stateManager.saveState();
+            }
+        };
+
+        // ========== ScoringManager - подсчет результатов и бонусов ==========
+        const scoringManager = {
+            calculateResults() {
+                // Останавливаем таймер
+                timerManager.stopTimer();
+                
+                // Проверяем ответы
+                const results = this.checkAnswers();
+                
+                // Рассчитываем баллы
+                const baseScore = results.correct * 10;
+                const timeBonus = timerManager.getTimeBonus();
+                const totalScore = baseScore + timeBonus;
+                const percentage = Math.round((totalScore / 100) * 100);
+                
+                // Определяем оценку
+                let grade, gradeClass, message;
+                
+                if (percentage >= 90) {
+                    grade = "Отлично 🌟";
+                    gradeClass = "score-excellent";
+                    message = "Превосходно! Вы отлично усвоили материал о землетрясениях и вулканах!";
+                } else if (percentage >= 70) {
+                    grade = "Хорошо 👍";
+                    gradeClass = "score-good";
+                    message = "Хороший результат! Вы хорошо разбираетесь в теме землетрясений и вулканов.";
+                } else if (percentage >= 50) {
+                    grade = "Удовлетворительно 📘";
+                    gradeClass = "score-average";
+                    message = "Неплохо, но стоит повторить материал о землетрясениях и вулканах.";
+                } else {
+                    grade = "Нужно повторить материал 🔁";
+                    gradeClass = "score-poor";
+                    message = "Рекомендуем повторить материал о землетрясениях и вулканах.";
+                }
+                
+                // Обновляем статистику попыток
+                stateManager.scores.attempts++;
+                if (totalScore > stateManager.scores.bestScore) {
+                    stateManager.scores.bestScore = totalScore;
+                }
+                stateManager.saveState();
+                
+                // Отображаем результаты
+                this.displayResults(totalScore, percentage, grade, gradeClass, message, results, timeBonus);
+                
+                // Переходим к этапу результатов
+                navigationManager.goToStep(4);
+            },
+            
+            checkAnswers() {
+                const results = {
+                    correct: 0,
+                    total: 6,
+                    details: {}
+                };
+                
+                // Задание 1: Одиночный выбор (правильный ответ: B)
+                const task1Answer = stateManager.taskAnswers['task1'];
+                results.details.task1 = task1Answer === 'B';
+                if (results.details.task1) results.correct++;
+                
+                // Задание 2: Множественный выбор (правильные ответы: A, C)
+                const task2Answer = stateManager.taskAnswers['task2'] || [];
+                const task2Correct = task2Answer.includes('A') && task2Answer.includes('C') && task2Answer.length === 2;
+                results.details.task2 = task2Correct;
+                if (task2Correct) results.correct++;
+                
+                // Задание 3: Сопоставление (правильные ответы: A-1, B-2, C-3)
+                const task3Answer = stateManager.taskAnswers['task3'] || {};
+                const task3Correct = task3Answer['A'] === '1' && task3Answer['B'] === '2' && task3Answer['C'] === '3';
+                results.details.task3 = task3Correct;
+                if (task3Correct) results.correct++;
+                
+                // Задание 4: Упорядочивание (правильный порядок: 1,2,3,4)
+                const task4Answer = stateManager.taskAnswers['task4'] || [];
+                const task4Correct = JSON.stringify(task4Answer) === JSON.stringify(['1','2','3','4']);
+                results.details.task4 = task4Correct;
+                if (task4Correct) results.correct++;
+                
+                // Задание 5: Заполнение пропусков
+                const task5Answer = stateManager.taskAnswers['task5'] || {};
+                const task5Correct = 
+                    task5Answer['blank1'] && task5Answer['blank1'].toLowerCase() === 'тихого океана' &&
+                    task5Answer['blank2'] && task5Answer['blank2'].toLowerCase() === '90%' &&
+                    task5Answer['blank3'] && task5Answer['blank3'].toLowerCase() === '75%';
+                results.details.task5 = task5Correct;
+                if (task5Correct) results.correct++;
+                
+                // Задание 6: Верно/Неверно (правильные ответы: A-true, B-false)
+                const task6Answer = stateManager.taskAnswers['task6'] || {};
+                const task6Correct = task6Answer['A'] === true && task6Answer['B'] === false;
+                results.details.task6 = task6Correct;
+                if (task6Correct) results.correct++;
+                
+                return results;
+            },
+            
+            displayResults(totalScore, percentage, grade, gradeClass, message, results, timeBonus) {
+                const scoreDisplay = document.getElementById('score-display');
+                const resultsDetails = document.getElementById('results-details');
+                const ratingForm = document.getElementById('rating-form');
+                
+                // Отображаем основной результат
+                scoreDisplay.innerHTML = `
+                    <div class="score-circle ${gradeClass}">
+                        <div class="score-value">${totalScore}</div>
+                        <div class="score-label">баллов</div>
+                    </div>
+                    <h3>${grade}</h3>
+                    <p>${message}</p>
+                    <p><strong>Процент выполнения: ${percentage}%</strong></p>
+                `;
+                
+                // Отображаем детали результатов
+                let detailsHTML = `
+                    <h3>Детали выполнения:</h3>
+                    <p>Правильных ответов: ${results.correct} из ${results.total}</p>
+                    <p>Базовые баллы: ${results.correct * 10}</p>
+                    <p>Бонус за скорость: +${timeBonus}</p>
+                    <p><strong>Итоговый балл: ${totalScore}</strong></p>
+                    
+                    <h4>Результаты по заданиям:</h4>
+                    <ul>
+                `;
+                
+                for (let i = 1; i <= 6; i++) {
+                    const isCorrect = results.details[`task${i}`];
+                    detailsHTML += `
+                        <li>Задание ${i}: ${isCorrect ? '✅ Правильно' : '❌ Неправильно'}</li>
+                    `;
+                }
+                
+                detailsHTML += `</ul>`;
+                resultsDetails.innerHTML = detailsHTML;
+                
+                // Показываем форму для рейтинга, если результат достаточно высок
+                if (percentage >= 50) {
+                    ratingForm.style.display = 'block';
+                }
+            }
+        };
+
+        // ========== RatingManager - управление рейтингом ==========
+        const ratingManager = {
+            saveResult() {
+                const nameInput = document.getElementById('student-name');
+                const studentName = nameInput.value.trim();
+                
+                if (!studentName) {
+                    this.showNotification('Пожалуйста, введите ваше имя', true);
+                    return;
+                }
+                
+                // Получаем текущий результат
+                const totalScore = scoringManager.getCurrentScore();
+                
+                // Добавляем результат в рейтинг
+                const newResult = {
+                    name: studentName,
+                    score: totalScore,
+                    date: new Date().toLocaleDateString('ru-RU')
+                };
+                
+                stateManager.rating.push(newResult);
+                
+                // Сортируем рейтинг по убыванию баллов
+                stateManager.rating.sort((a, b) => b.score - a.score);
+                
+                // Ограничиваем рейтинг TOP-5
+                if (stateManager.rating.length > 5) {
+                    stateManager.rating = stateManager.rating.slice(0, 5);
+                }
+                
+                stateManager.saveState();
+                
+                this.showNotification('Результат сохранен в рейтинге!');
+                
+                // Обновляем таблицу рейтинга
+                this.updateRatingTable();
+                
+                // Переходим к рейтингу
+                navigationManager.goToStep(5);
+            },
+            
+            updateRatingTable() {
+                const ratingBody = document.getElementById('rating-body');
+                ratingBody.innerHTML = '';
+                
+                stateManager.rating.forEach((result, index) => {
+                    const row = document.createElement('tr');
+                    
+                    // Определяем эмодзи для места
+                    let placeEmoji = '';
+                    if (index === 0) placeEmoji = '🥇';
+                    else if (index === 1) placeEmoji = '🥈';
+                    else if (index === 2) placeEmoji = '🥉';
+                    
+                    row.innerHTML = `
+                        <td>${index + 1} ${placeEmoji}</td>
+                        <td>${result.name}</td>
+                        <td>${result.score}</td>
+                        <td>${result.date}</td>
+                    `;
+                    
+                    ratingBody.appendChild(row);
+                });
+                
+                // Если рейтинг пуст, показываем сообщение
+                if (stateManager.rating.length === 0) {
+                    ratingBody.innerHTML = `
+                        <tr>
+                            <td colspan="4" style="text-align: center; padding: 20px;">
+                                Рейтинг пока пуст. Будьте первым!
+                            </td>
+                        </tr>
+                    `;
+                }
+            }
+        };
+
+        // ========== Утилиты ==========
+        // Функция для показа уведомлений
+        function showNotification(message, isError = false) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notification-text');
+            
+            notificationText.textContent = message;
+            
+            if (isError) {
+                notification.classList.add('error');
+            } else {
+                notification.classList.remove('error');
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Привязываем функцию к глобальной области видимости
+        window.showNotification = showNotification;
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            stateManager.init();
+            navigationManager.showCurrentStep();
+            ratingManager.updateRatingTable();
+            
+            // Восстанавливаем ответы, если они есть
+            if (Object.keys(stateManager.taskAnswers).length > 0) {
+                // Здесь можно добавить логику восстановления выбранных ответов
+                // Для простоты пропускаем, так как это требует сложной логики
+            }
+            
+            // Если мы на этапе заданий, запускаем таймер
+            if (stateManager.currentStep === 3 && stateManager.tasksTimeLeft > 0) {
+                timerManager.startTimer();
+            }
+        });
+
+        // Делаем менеджеры доступными глобально для вызова из HTML
+        window.stateManager = stateManager;
+        window.navigationManager = navigationManager;
+        window.timerManager = timerManager;
+        window.taskManager = taskManager;
+        window.scoringManager = scoringManager;
+        window.ratingManager = ratingManager;
+
+        // Добавляем метод получения текущего счета для ratingManager
+        scoringManager.getCurrentScore = function() {
+            const results = this.checkAnswers();
+            const baseScore = results.correct * 10;
+            const timeBonus = timerManager.getTimeBonus();
+            return baseScore + timeBonus;
+        };
+    </script>
+</body>
+</html>
